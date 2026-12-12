@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "ms007.omarchy-mouse-battery",
+  "name": "Mouse Battery",
+  "version": "1.0.0",
+  "author": "ms007",
+  "description": "Shows the battery level of a Logitech wireless mouse",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Mouse Battery", "description": "Shows the battery level of a Logitech wireless mouse", "category": "System", "allowMultiple": false, "defaultSection": "right" }
+}
