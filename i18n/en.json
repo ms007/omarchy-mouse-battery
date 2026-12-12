@@ -1,5 +1,7 @@
 {
-  "tooltip.level": "Mouse battery: %1%",
-  "tooltip.charging": "Mouse battery: %1%, charging",
-  "tooltip.offline": "Mouse battery: %1% at last contact"
+  "level": "Mouse battery: %1%",
+  "status.charging": "Charging",
+  "status.full": "Fully charged",
+  "status.discharging": "Not charging",
+  "status.offline": "Not connected, last known level"
 }

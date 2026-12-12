@@ -4,12 +4,11 @@ Omarchy bar widget that shows the battery level of a Logitech wireless mouse. Bu
 
 | Display | Meaning |
 |---|---|
-| Mouse icon and level | The mouse is connected by radio |
-| With a lightning bolt | The mouse is charging or full |
+| Mouse icon | The mouse is connected by radio, charging or full |
 | Urgent color | 15% or less and not charging |
 | Dimmed | Not connected and not charging. The level is the last one reported |
 
-The widget is hidden while the kernel reports no level. Hover over it for a status text in English or German. Click it to read the level again.
+The widget is hidden while the kernel reports no level. Click the icon to open a small popup with the level in percent and the charging status, in English or German. The click also reads the level again.
 
 ## Requirements
 
@@ -34,6 +33,8 @@ ln -s ~/Projects/omarchy-mouse-battery ~/.config/omarchy/plugins/ms007.omarchy-m
 omarchy-shell shell rescanPlugins
 omarchy bar put ms007.omarchy-mouse-battery --section right
 ```
+
+The shell does not pick up changes in a linked clone on its own. Run `omarchy restart shell` after saving.
 
 ## How it works
 

@@ -13,8 +13,14 @@ BarWidget {
   // -1 until the kernel reports a level; the widget stays hidden until then.
   property int level: -1
   property bool charging: false
+  property bool full: false
   property bool online: false
   readonly property bool low: level >= 0 && level <= 15 && !charging
+  readonly property string statusText: strings.t(full ? "status.full" : charging ? "status.charging"
+    : online ? "status.discharging" : "status.offline")
+  property bool popupOpen: false
+
+  function close() { popupOpen = false }
 
   function refresh() {
     if (!reader.running) reader.running = true
@@ -24,8 +30,10 @@ BarWidget {
     var fields = String(output).trim().split("\n")
     var value = /^\d{1,3}$/.test(fields[0]) ? parseInt(fields[0], 10) : -1
     root.level = value <= 100 ? value : -1
-    root.charging = fields[1] === "Charging" || fields[1] === "Full"
+    root.full = fields[1] === "Full"
+    root.charging = root.full || fields[1] === "Charging"
     root.online = fields[2] === "1"
+    if (root.level < 0) root.close()
   }
 
   Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
@@ -52,10 +60,45 @@ BarWidget {
     active: root.low
     // Neither on the radio nor charging: the level is the last one reported.
     dimmed: !root.online && !root.charging
-    text: root.level < 0 ? ""
-      : "󰍽" + (root.charging ? "󱐋" : "") + (vertical ? "\n" : " ") + Commons.I18n.formatNumber(root.level) + (vertical ? "" : "%")
-    tooltipText: strings.t(root.charging ? "tooltip.charging" : root.online ? "tooltip.level" : "tooltip.offline")
-      .arg(Commons.I18n.formatNumber(root.level))
-    onPressed: root.refresh()
+    text: root.level < 0 ? "" : "󰍽"
+    onPressed: {
+      root.refresh()
+      root.popupOpen = !root.popupOpen
+    }
+  }
+
+  PopupCard {
+    id: popup
+    anchorItem: root
+    bar: root.bar
+    owner: root
+    open: root.popupOpen
+    contentWidth: popup.fittedContentWidth(Math.ceil(Math.max(levelLabel.implicitWidth, statusLabel.implicitWidth)) + popup.verticalContentInset)
+    contentHeight: popup.fittedContentHeight(column.implicitHeight)
+
+    Column {
+      id: column
+      width: parent.width
+      spacing: Style.space(4)
+
+      Text {
+        id: levelLabel
+        textFormat: Text.PlainText
+        text: strings.t("level").arg(Commons.I18n.formatNumber(root.level))
+        color: root.low ? Commons.Color.urgent : Commons.Color.popups.text
+        font.family: Style.font.family
+        font.pixelSize: Style.font.subtitle
+        font.bold: true
+      }
+
+      Text {
+        id: statusLabel
+        textFormat: Text.PlainText
+        text: root.statusText
+        color: Commons.Color.popups.text
+        font.family: Style.font.family
+        font.pixelSize: Style.font.body
+      }
+    }
   }
 }

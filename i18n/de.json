@@ -1,5 +1,7 @@
 {
-  "tooltip.level": "Maus-Akku: %1 %",
-  "tooltip.charging": "Maus-Akku: %1 %, lädt",
-  "tooltip.offline": "Maus-Akku: %1 % beim letzten Kontakt"
+  "level": "Maus-Akku: %1 %",
+  "status.charging": "Lädt",
+  "status.full": "Voll geladen",
+  "status.discharging": "Lädt nicht",
+  "status.offline": "Nicht verbunden, letzter bekannter Stand"
 }
